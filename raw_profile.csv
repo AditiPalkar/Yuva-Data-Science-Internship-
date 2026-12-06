@@ -1,0 +1,17 @@
+column,distinct,placeholder_or_blank,pct_missing,examples
+shipment_id,5000,0,0.0,SHP100387 | SHP103950 | SHP101291
+customer_id,806,103,1.98,C1619 | C1110 | C1688
+carrier,37,170,3.27,DTDC | dtdc | BLUEDART
+Shipping Mode,4,0,0.0,Road | Rail | Express
+Origin City,70,0,0.0,Jaipur | Chennai  | HYDERABAD
+Destination City,63,95,1.83,unknown |  Delhi | Pune
+dest_lat,17,217,4.17,26.847 | 28.614 | 18.52
+dest_lon,17,216,4.15,80.947 | 77.209 | 73.857
+order_date,1310,0,0.0,2025-11-22 | 03-Oct-2025 | 12/07/2025
+ship_date,1304,123,2.37,2025-11-25 | 2025-10-04 | 15-Jul-2025
+delivery_date,1274,732,14.08,2025-11-29 | 11-Oct-2025 | 20-Jul-2025
+Weight,3424,367,7.06,50.95 lb | 3.64 | 7.44
+Distance,142,244,4.69,"- | 2194.7 | 1,192.3 km"
+Freight Cost,4668,196,3.77,₹627.15 | N/A | ₹446.81
+quantity,40,162,3.12,6 | 8 | 2
+status,22,0,0.0,Delivered | delivered | Delayed

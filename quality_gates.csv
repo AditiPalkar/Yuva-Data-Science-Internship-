@@ -1,0 +1,11 @@
+quality_gate,passed
+No duplicate shipment_id,True
+Only 5 canonical carriers (+Unknown),True
+Only 10 canonical cities,True
+Only 5 standard statuses,True
+weight_kg > 0 and <= 5000,True
+freight_cost_inr within limits,True
+quantity >= 1,True
+ship_date >= order_date,True
+delivery_date >= ship_date,True
+No numeric column left as text,True

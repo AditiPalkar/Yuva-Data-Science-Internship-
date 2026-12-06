@@ -1,0 +1,36 @@
+step,issue,records_affected,action
+1 columns,"Inconsistent column names (spaces, capitals)",6,snake_case + unit suffixes
+2 placeholders,"'N/A', '?', '-', 'unknown', blanks hiding as text",2625,converted to true missing (NA)
+3 categories,Carrier spelled 28 different ways,23,alias table + fuzzy matching -> 5 canonical carriers
+3 categories,"City aliases, typos, case, trailing spaces",3212,alias table (Bombay->Mumbai) + fuzzy match (cutoff 0.75)
+3 categories,"Status vocabulary inconsistent (RTO, Dlvrd, Canceled...)",1826,mapped to 5 standard statuses
+4 dates,order_date: 4 mixed formats,5200,parsed to datetime (day-first for 'dd/mm/yyyy'); 0 unparseable
+4 dates,ship_date: 4 mixed formats,5077,parsed to datetime (day-first for 'dd/mm/yyyy'); 0 unparseable
+4 dates,delivery_date: 4 mixed formats,4468,parsed to datetime (day-first for 'dd/mm/yyyy'); 0 unparseable
+5 units,Weight in kg / lb / g mixed,1094,converted everything to kg
+5 units,Distance in km / miles mixed,615,converted to km
+5 units,"Cost stored as text ('₹', 'Rs.', 'INR', commas)",2499,stripped symbols -> float
+6 duplicates,Duplicate rows (120 visible in the raw file; 80 more became identical only after step 3),200,dropped
+6 duplicates,Same shipment_id still repeated after exact-duplicate removal,0,kept the record with fewest missing fields
+7 logic,delivery_date earlier than ship_date,37,swapped back (pattern shows the two columns were interchanged)
+7 logic,delivery_date present although status is In Transit / Cancelled,1,"moved to ship_date if that was empty (swap pattern), else cleared"
+7 logic,order_date before data window (2025-01-01),20,set to missing (cannot be trusted)
+7 logic,ship_date earlier than order_date,0,set ship_date to missing for review
+7 logic,origin == destination,0,flagged (none expected)
+8 ranges,"weight_kg outside physical/business limits [0.05, 5000]",25,set to missing
+8 ranges,"freight_cost_inr outside physical/business limits [50, 500000]",15,set to missing
+8 ranges,"quantity outside physical/business limits [1, 1000]",12,set to missing
+8 ranges,"distance_km outside physical/business limits [1, 4500]",0,set to missing
+8 ranges,weight above Q3+3*IQR (51 kg),139,kept but flagged for analysts
+9 missing,destination_city missing but coordinates present,85,looked up from coordinates
+9 missing,dest_lat missing but city known,208,looked up from city
+9 missing,dest_lon missing but city known,202,looked up from city
+9 missing,distance_km missing,230,route median (same origin->destination)
+9 missing,weight_kg missing/invalid,383,median by shipping_mode + *_imputed flag
+9 missing,freight_cost_inr missing/invalid,204,median by shipping_mode + *_imputed flag
+9 missing,quantity missing/invalid,158,global median (integer)
+9 missing,carrier missing,163,labelled 'Unknown' (not guessed)
+9 missing,customer_id missing,98,labelled 'UNKNOWN' (not guessed)
+9 missing,delivery_date empty for In Transit / Cancelled,609,"left empty - this is correct, not a defect"
+9 missing,delivery_date missing although shipment was delivered/delayed/returned,92,left empty and flagged (inventing a date would corrupt lead-time KPIs)
+9 missing,ship_date missing,116,order_date + 1 day (median handling time ~1.5d)

@@ -1,0 +1,24 @@
+{
+  "source_file": "logistics_raw.csv",
+  "loaded_at": "2026-12-05T17:57:49",
+  "rows": 5200,
+  "columns": [
+    "shipment_id",
+    "customer_id",
+    "carrier",
+    "Shipping Mode",
+    "Origin City",
+    "Destination City",
+    "dest_lat",
+    "dest_lon",
+    "order_date",
+    "ship_date",
+    "delivery_date",
+    "Weight",
+    "Distance",
+    "Freight Cost",
+    "quantity",
+    "status"
+  ],
+  "sha256": "9629d6b6f500acf964e28a8a21d51df4449fa2f8f871512de2df7585586cecf9"
+}

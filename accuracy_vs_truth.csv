@@ -1,0 +1,11 @@
+field,records_compared,correct,accuracy_pct
+carrier,4837,4837,100.0
+origin_city,5000,5000,100.0
+destination_city,4994,4994,100.0
+status,5000,5000,100.0
+order_date,4980,4980,100.0
+ship_date,4999,4910,98.22
+delivery_date,4299,4297,99.95
+weight_kg (original values only),4617,4617,100.0
+freight_cost_inr (original values only),4796,4796,100.0
+"distance_km (all, incl. imputed)",5000,4999,99.98
